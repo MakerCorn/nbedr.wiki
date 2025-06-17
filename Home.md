@@ -1,192 +1,7 @@
 <!-- This page is auto-generated from the nBedR repository -->
-<!-- Last updated: 2025-06-17 02:57 UTC -->
+<!-- Last updated: 2025-06-17 03:06 UTC -->
 <!-- Source: README.md -->
 # nBedR - RAG Embedding Toolkit
-
-## Table of Contents
-
-- [nBedR - RAG Embedding Toolkit](#nbedr---rag-embedding-toolkit)
-  - [Table of Contents](#table-of-contents)
-  - [Overview](#overview)
-    - [What Are Embeddings and Why Do They Matter?](#what-are-embeddings-and-why-do-they-matter)
-    - [How Embeddings Power Modern AI Applications](#how-embeddings-power-modern-ai-applications)
-    - [The RAG Process Explained Simply](#the-rag-process-explained-simply)
-    - [Why This Application Matters](#why-this-application-matters)
-    - [Architecture](#architecture)
-  - [Features](#features)
-    - [🚀 Core Capabilities](#core-capabilities)
-    - [🔧 Document Sources](#document-sources)
-    - [🎯 Vector Database Support](#vector-database-support)
-  - [Quick Start](#quick-start)
-    - [System Requirements](#system-requirements)
-    - [Installation](#installation)
-- [Ensure you're using Python 3.11 or higher](#ensure-youre-using-python-311-or-higher)
-- [Install from PyPI](#install-from-pypi)
-- [Or install from source](#or-install-from-source)
-    - [Basic Usage](#basic-usage)
-- [Choose your embedding provider](#choose-your-embedding-provider)
-- [Choose your vector database](#choose-your-vector-database)
-- [Process local documents](#process-local-documents)
-- [Process S3 documents](#process-s3-documents)
-    - [Configuration](#configuration)
-- [Embedding Provider](#embedding-provider)
-- [Vector Database](#vector-database)
-- [Document Processing](#document-processing)
-  - [Advanced Configuration](#advanced-configuration)
-    - [Rate Limiting Configuration](#rate-limiting-configuration)
-- [Enable rate limiting for embedding providers](#enable-rate-limiting-for-embedding-providers)
-- [Enable rate limiting for vector store operations](#enable-rate-limiting-for-vector-store-operations)
-  - [Advanced Configuration](#advanced-configuration)
-    - [Advanced Configuration Topics](#advanced-configuration-topics)
-    - [Rate Limiting Configuration](#rate-limiting-configuration)
-    - [Parallel Processing and Multi-Instance Deployment](#parallel-processing-and-multi-instance-deployment)
-- [Terminal 1 - Instance 1](#terminal-1---instance-1)
-- [Terminal 2 - Instance 2](#terminal-2---instance-2)
-- [Terminal 3 - Instance 3](#terminal-3---instance-3)
-- [All instances process the same dataset with automatic coordination](#all-instances-process-the-same-dataset-with-automatic-coordination)
-- [Instance paths are automatically separated](#instance-paths-are-automatically-separated)
-- [Terminal 1](#terminal-1)
-- [Terminal 2](#terminal-2)
-- [Terminal 3](#terminal-3)
-- [Disable coordination for specific use cases](#disable-coordination-for-specific-use-cases)
-- [List all active instances](#list-all-active-instances)
-- [Use specific instance ID](#use-specific-instance-id)
-- [List all running instances](#list-all-running-instances)
-- [Disable coordination system](#disable-coordination-system)
-- [Custom coordination directory](#custom-coordination-directory)
-- [Instance heartbeat interval (seconds)](#instance-heartbeat-interval-seconds)
-- [Set per-instance rate limits manually](#set-per-instance-rate-limits-manually)
-- [Use process managers like systemd or supervisor](#use-process-managers-like-systemd-or-supervisor)
-- [Or container orchestration](#or-container-orchestration)
-- [Check active instances](#check-active-instances)
-- [View coordination logs](#view-coordination-logs)
-- [Test configuration without running](#test-configuration-without-running)
-    - [Detailed Embedding Provider Configurations](#detailed-embedding-provider-configurations)
-    - [Advanced Vector Database Configurations](#advanced-vector-database-configurations)
-    - [Advanced Chunking Strategies](#advanced-chunking-strategies)
-  - [Architecture](#architecture)
-  - [Using Your Embedding Database](#using-your-embedding-database)
-    - [🔍 **RAG Query Flow**](#rag-query-flow)
-    - [🚀 **Direct Search with NBEDR CLI**](#direct-search-with-nbedr-cli)
-- [Search your embedding database](#search-your-embedding-database)
-- [Advanced search with filters](#advanced-search-with-filters)
-    - [💻 **Programmatic Integration Examples**](#programmatic-integration-examples)
-- [Load configuration and initialize components](#load-configuration-and-initialize-components)
-    - [🎯 **Database-Specific Usage**](#database-specific-usage)
-- [Load and search FAISS index](#load-and-search-faiss-index)
-- [Search Pinecone index](#search-pinecone-index)
-- [Combine vector search with SQL queries](#combine-vector-search-with-sql-queries)
-- [Search with metadata filters](#search-with-metadata-filters)
-    - [🔧 **Advanced Usage Patterns**](#advanced-usage-patterns)
-    - [📊 **Performance Optimization**](#performance-optimization)
-    - [🎨 **Integration with Popular Frameworks**](#integration-with-popular-frameworks)
-  - [Quick Start](#quick-start)
-    - [Installation](#installation)
-- [Clone the repository](#clone-the-repository)
-- [Install dependencies](#install-dependencies)
-- [Or install with optional dependencies](#or-install-with-optional-dependencies)
-    - [Basic Usage](#basic-usage)
-    - [Configuration](#configuration)
-- [OpenAI Configuration](#openai-configuration)
-- [Vector Database Configuration](#vector-database-configuration)
-- [Pinecone Configuration (if using Pinecone)](#pinecone-configuration-if-using-pinecone)
-- [ChromaDB Configuration (if using ChromaDB)](#chromadb-configuration-if-using-chromadb)
-- [Azure AI Search Configuration (if using Azure AI Search)](#azure-ai-search-configuration-if-using-azure-ai-search)
-- [AWS Elasticsearch Configuration (if using AWS Elasticsearch)](#aws-elasticsearch-configuration-if-using-aws-elasticsearch)
-- [PGVector Configuration (if using PGVector)](#pgvector-configuration-if-using-pgvector)
-- [Processing Configuration](#processing-configuration)
-  - [Advanced Usage](#advanced-usage)
-    - [Custom Chunking Strategies](#custom-chunking-strategies)
-- [Semantic chunking (uses embeddings to determine boundaries)](#semantic-chunking-uses-embeddings-to-determine-boundaries)
-- [Fixed-size chunking](#fixed-size-chunking)
-    - [Batch Processing](#batch-processing)
-- [Process large document collections](#process-large-document-collections)
-    - [Preview Mode](#preview-mode)
-- [Preview what will be processed without actually doing it](#preview-what-will-be-processed-without-actually-doing-it)
-  - [API Usage](#api-usage)
-- [Initialize configuration](#initialize-configuration)
-- [Create document service](#create-document-service)
-- [Process documents](#process-documents)
-  - [Understanding Chunking: The Art of Breaking Down Documents](#understanding-chunking-the-art-of-breaking-down-documents)
-    - [Why Chunking Matters](#why-chunking-matters)
-    - [Chunking Strategies Explained](#chunking-strategies-explained)
-    - [Chunk Size and Overlap: Finding the Sweet Spot](#chunk-size-and-overlap-finding-the-sweet-spot)
-- [Example: 1000 token chunks with 20% overlap](#example-1000-token-chunks-with-20-overlap)
-    - [Configuration Impact Guide](#configuration-impact-guide)
-    - [Recommended Configurations by Use Case](#recommended-configurations-by-use-case)
-    - [Performance Considerations](#performance-considerations)
-  - [Configuration Options](#configuration-options)
-  - [Embedding Providers: Choose Your AI Platform](#embedding-providers-choose-your-ai-platform)
-    - [🌟 **Provider Overview**](#provider-overview)
-    - [🚀 **Quick Start by Provider**](#quick-start-by-provider)
-- [Set your API key](#set-your-api-key)
-- [Run embedding generation](#run-embedding-generation)
-- [Configure Azure OpenAI](#configure-azure-openai)
-- [Install and start Ollama](#install-and-start-ollama)
-- [Pull an embedding model](#pull-an-embedding-model)
-- [Configure NBEDR](#configure-nbedr)
-    - [📋 **Complete Configuration Guide**](#complete-configuration-guide)
-- [Provider selection](#provider-selection)
-- [Authentication](#authentication)
-- [Model settings](#model-settings)
-- [Performance](#performance)
-- [Provider selection](#provider-selection)
-- [Authentication](#authentication)
-- [Deployment mapping](#deployment-mapping)
-- [For multiple models (JSON format):](#for-multiple-models-json-format)
-- [Model settings](#model-settings)
-- [Provider selection](#provider-selection)
-- [AWS credentials (or use IAM roles)](#aws-credentials-or-use-iam-roles)
-- [Model settings](#model-settings)
-- [Provider selection](#provider-selection)
-- [Google Cloud settings](#google-cloud-settings)
-- [Model settings](#model-settings)
-- [Provider selection](#provider-selection)
-- [Server settings](#server-settings)
-- [Model settings (use whatever model you loaded in LMStudio)](#model-settings-use-whatever-model-you-loaded-in-lmstudio)
-- [Provider selection](#provider-selection)
-- [Server settings](#server-settings)
-- [Model settings](#model-settings)
-- [Provider selection](#provider-selection)
-- [Server settings](#server-settings)
-- [Authentication (if needed)](#authentication-if-needed)
-    - [🎯 **Provider Selection Guide**](#provider-selection-guide)
-    - [💰 **Cost Comparison**](#cost-comparison)
-    - [🔒 **Privacy & Security**](#privacy--security)
-    - [🚀 **Performance Characteristics**](#performance-characteristics)
-    - [📝 **Customizing Embedding Prompts**](#customizing-embedding-prompts)
-- [Set custom template](#set-custom-template)
-- [Add custom variables](#add-custom-variables)
-- [Run with custom prompts](#run-with-custom-prompts)
-    - [Vector Databases](#vector-databases)
-    - [**Choosing the Right Vector Database**](#choosing-the-right-vector-database)
-  - [Development](#development)
-    - [Prerequisites](#prerequisites)
-    - [Quick Setup](#quick-setup)
-- [Check Python version](#check-python-version)
-- [Automated setup](#automated-setup)
-- [Or manual setup](#or-manual-setup)
-    - [Running Tests](#running-tests)
-- [Run all tests](#run-all-tests)
-- [Run with coverage](#run-with-coverage)
-- [Run specific test modules](#run-specific-test-modules)
-    - [Code Quality](#code-quality)
-- [Format code](#format-code)
-- [Type checking](#type-checking)
-- [Linting](#linting)
-  - [Build and Release](#build-and-release)
-    - [Quick Build Commands](#quick-build-commands)
-- [Local development setup](#local-development-setup)
-- [Run tests and quality checks](#run-tests-and-quality-checks)
-- [Build Python package](#build-python-package)
-- [Build Docker container](#build-docker-container)
-    - [Release Process](#release-process)
-  - [Contributing](#contributing)
-  - [License](#license)
-  - [Acknowledgments](#acknowledgments)
-
----
-
 
 A powerful tool for creating and managing embedding databases for Retrieval Augmented Generation (RAG) applications.
 
@@ -226,7 +41,6 @@ In **Generative AI (GenAI)** applications, embeddings are the secret sauce that 
 ### The RAG Process Explained Simply
 
 ```mermaid
-graph
 graph LR
     A[Your Question] --> B[Find Similar Content]
     B --> C[Retrieved Documents]
@@ -252,7 +66,6 @@ This tool provides a streamlined solution for processing documents, generating e
 ### Architecture
 
 ```mermaid
-graph
 graph TD
     A[Document Sources] --> B[Document Service]
     B --> C[Text Chunking]
@@ -719,7 +532,6 @@ For detailed chunking configuration and optimization, see the [Understanding Chu
 ## Architecture
 
 ```mermaid
-graph
 graph TD
     A[Document Sources] --> B[Document Service]
     B --> C[Text Chunking]
@@ -748,7 +560,6 @@ Once you've created your embedding database with NBEDR, you can integrate it int
 ### 🔍 **RAG Query Flow**
 
 ```mermaid
-graph
 graph LR
     A[User Question] --> B[Generate Query Embedding]
     B --> C[Search Vector Database]
@@ -2028,4 +1839,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 🔗 **Links**: [Repository](https://github.com/makercorn/nbedr) | [Issues](https://github.com/makercorn/nbedr/issues) | [Releases](https://github.com/makercorn/nbedr/releases)
 
-*Last updated: 2025-06-17 02:57 UTC*
+*Last updated: 2025-06-17 03:06 UTC*

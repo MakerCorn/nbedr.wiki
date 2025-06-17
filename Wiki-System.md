@@ -1,5 +1,5 @@
 <!-- This page is auto-generated from the nBedR repository -->
-<!-- Last updated: 2025-06-17 02:57 UTC -->
+<!-- Last updated: 2025-06-17 03:06 UTC -->
 <!-- Source: docs/WIKI_DOCUMENTATION.md -->
 # Wiki Documentation System
 
@@ -144,7 +144,6 @@ Some directories are consolidated into single pages:
 
 Mermaid diagrams are processed for GitHub Wiki compatibility:
 ```mermaid
-graph
 graph LR
     A[Source Diagrams] --> B[Wiki Processing]
     B --> C[GitHub Wiki Display]
@@ -322,4 +321,4 @@ Potential improvements:
 
 🔗 **Links**: [Repository](https://github.com/makercorn/nbedr) | [Issues](https://github.com/makercorn/nbedr/issues) | [Releases](https://github.com/makercorn/nbedr/releases)
 
-*Last updated: 2025-06-17 02:57 UTC*
+*Last updated: 2025-06-17 03:06 UTC*
