@@ -1,5 +1,5 @@
 <!-- This page is auto-generated from the nBedR repository -->
-<!-- Last updated: 2025-06-21 07:58 UTC -->
+<!-- Last updated: 2025-06-21 16:41 UTC -->
 <!-- Source: docs/MIGRATION_GUIDE.md -->
 # Migration Guide - Legacy API to New Provider System
 
@@ -501,4 +501,4 @@ from core.clients import create_provider_from_config    # New
 
 🔗 **Links**: [Repository](https://github.com/makercorn/nbedr) | [Issues](https://github.com/makercorn/nbedr/issues) | [Releases](https://github.com/makercorn/nbedr/releases)
 
-*Last updated: 2025-06-21 07:58 UTC*
+*Last updated: 2025-06-21 16:41 UTC*
