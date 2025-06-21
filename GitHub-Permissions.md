@@ -1,5 +1,5 @@
 <!-- This page is auto-generated from the nBedR repository -->
-<!-- Last updated: 2025-06-21 16:41 UTC -->
+<!-- Last updated: 2025-06-21 16:42 UTC -->
 <!-- Source: docs/GITHUB_PERMISSIONS_SETUP.md -->
 # GitHub Actions & Package Permissions Setup
 
@@ -141,4 +141,4 @@ gh api repos/MakerCorn/nbedr/actions/permissions/workflow \
 
 🔗 **Links**: [Repository](https://github.com/makercorn/nbedr) | [Issues](https://github.com/makercorn/nbedr/issues) | [Releases](https://github.com/makercorn/nbedr/releases)
 
-*Last updated: 2025-06-21 16:41 UTC*
+*Last updated: 2025-06-21 16:42 UTC*
