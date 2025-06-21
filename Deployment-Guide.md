@@ -1,5 +1,5 @@
 <!-- This page is auto-generated from the nBedR repository -->
-<!-- Last updated: 2025-06-21 16:42 UTC -->
+<!-- Last updated: 2025-06-21 17:08 UTC -->
 <!-- Source: deployment/ -->
 # Deployment Guide
 
@@ -835,4 +835,4 @@ Configuration files in `deployment/kubernetes/aks/`
 
 🔗 **Links**: [Repository](https://github.com/makercorn/nbedr) | [Issues](https://github.com/makercorn/nbedr/issues) | [Releases](https://github.com/makercorn/nbedr/releases)
 
-*Last updated: 2025-06-21 16:42 UTC*
+*Last updated: 2025-06-21 17:08 UTC*

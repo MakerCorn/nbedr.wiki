@@ -1,5 +1,11 @@
+## 🚀 Latest Release: v1.4.0
+
+📦 **[Download Release](https://github.com/MakerCorn/nbedr/releases/tag/v1.4.0)**
+
+---
+
 <!-- This page is auto-generated from the nBedR repository -->
-<!-- Last updated: 2025-06-21 16:42 UTC -->
+<!-- Last updated: 2025-06-21 17:08 UTC -->
 <!-- Source: README.md -->
 # nBedR - RAG Embedding Toolkit
 
@@ -1839,4 +1845,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 🔗 **Links**: [Repository](https://github.com/makercorn/nbedr) | [Issues](https://github.com/makercorn/nbedr/issues) | [Releases](https://github.com/makercorn/nbedr/releases)
 
-*Last updated: 2025-06-21 16:42 UTC*
+*Last updated: 2025-06-21 17:08 UTC*
