@@ -1,12 +1,12 @@
 <!-- This page is auto-generated from the nBedR repository -->
-<!-- Last updated: 2025-06-21 17:09 UTC -->
+<!-- Last updated: 2025-07-03 07:46 UTC -->
 <!-- Source: CHANGELOG.md -->
 # Changelog
 
 ## Table of Contents
 
 - [Changelog](#changelog)
-  - [[1.4.0] - 2025-06-21](#140---2025-06-21)
+  - [[1.4.1] - 2025-07-03](#141---2025-07-03)
     - [Fixed](#fixed)
     - [Added](#added)
     - [Changed](#changed)
@@ -54,7 +54,7 @@ All notable changes to the RAG Embeddings Database project will be documented in
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.4.0] - 2025-06-21
+## [1.4.1] - 2025-07-03
 
 ### Fixed
 - **Document Coordination Race Condition**: Fixed race condition in `DocumentCoordinator.acquire_file_lock()` method where multiple instances could acquire locks for the same file simultaneously, leading to duplicate processing. The fix uses atomic file creation with exclusive open mode ('x') to ensure only one instance can acquire a lock at a time.
@@ -1045,4 +1045,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 🔗 **Links**: [Repository](https://github.com/makercorn/nbedr) | [Issues](https://github.com/makercorn/nbedr/issues) | [Releases](https://github.com/makercorn/nbedr/releases)
 
-*Last updated: 2025-06-21 17:09 UTC*
+*Last updated: 2025-07-03 07:46 UTC*

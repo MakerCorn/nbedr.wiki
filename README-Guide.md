@@ -1,5 +1,5 @@
 <!-- This page is auto-generated from the nBedR repository -->
-<!-- Last updated: 2025-06-21 17:09 UTC -->
+<!-- Last updated: 2025-07-03 07:46 UTC -->
 <!-- Source: docs/README_STRUCTURE.md -->
 # README Structure and Wiki Integration
 
@@ -186,4 +186,4 @@ Encourage community contributions to:
 
 🔗 **Links**: [Repository](https://github.com/makercorn/nbedr) | [Issues](https://github.com/makercorn/nbedr/issues) | [Releases](https://github.com/makercorn/nbedr/releases)
 
-*Last updated: 2025-06-21 17:09 UTC*
+*Last updated: 2025-07-03 07:46 UTC*
