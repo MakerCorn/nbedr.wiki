@@ -1,9 +1,3 @@
-## 🚀 Latest Release: v1.4.1
-
-📦 **[Download Release](https://github.com/MakerCorn/nbedr/releases/tag/v1.4.1)**
-
----
-
 <!-- This page is auto-generated from the nBedR repository -->
 <!-- Last updated: 2025-07-03 07:46 UTC -->
 <!-- Source: README.md -->
